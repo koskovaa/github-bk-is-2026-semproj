@@ -74,7 +74,12 @@ while(again.ToLower() == "a" )
     if(choice == "16")
     {
         string result = "";
-        string chars = "0123456789ABCDEF";
+        string chars = "0123456789ABCDEF"; // čísla 10, 11, 12, 13, 14 a 15 se nahradí znaky
+
+        if(convertable == 0)
+        {
+            Console.WriteLine("Číslo v šestnáctkové soustavě: 0");
+        }
 
         while (convertable > 0)
             {
@@ -83,8 +88,9 @@ while(again.ToLower() == "a" )
                 result = chars[remain] + result;
 
                 convertable /= 16;
+
+                Console.WriteLine("Číslo v šestnáctkové soustavě: " + result);
             }
-        Console.WriteLine("Číslo v šestnáctkové soustavě: " + result);
     }
     // dotaz k opakování
     Console.WriteLine();
